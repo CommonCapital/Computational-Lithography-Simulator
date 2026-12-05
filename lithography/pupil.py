@@ -4,9 +4,10 @@
 
 * Paraxial defocus (manual convention): ``phi = -pi lambda dz (fx^2 + fy^2)``.
 * "Exact" defocus: ``phi = 2 pi dz (sqrt(1/lambda^2 - f^2) - 1/lambda)``, the
-  angular-spectrum transfer function of Project 1 without its constant
+  angular-spectrum transfer function of the Optical Diffraction Simulator
+  (optics-diffraction) without its constant
   ``exp(i k dz)``.
-* ``W = sum_j c_j Z_j`` with RMS-normalised Noll Zernikes from Project 1
+* ``W = sum_j c_j Z_j`` with RMS-normalised Noll Zernikes from optics-diffraction
   (``optics.zernike``), ``c_j`` in waves.
 
 All frequencies are in 1/m on the wafer side; ``dz`` in metres.

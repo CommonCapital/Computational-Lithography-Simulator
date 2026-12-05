@@ -14,7 +14,7 @@ git clone https://github.com/CommonCapital/Computational-Lithography-Simulator.g
 cd Computational-Lithography-Simulator
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"              # pulls Project 1 (optics-diffraction) from GitHub
+pip install -e ".[dev]"              # pulls optics-diffraction from GitHub
 ```
 
 ## Before you open a pull request
@@ -34,7 +34,7 @@ playwright install chromium && pytest -m e2e  # browser end-to-end tests
   `test_full_ilt_gradient_matches_finite_differences` and the PyTorch parity test
   passing.
 - **Units and indexing.** SI units inside the library (metres); arrays indexed `[y, x]`
-  on Project 1's pixel-centred `optics.Grid`; layouts snap to the 5 nm design grid.
+  on the Optical Diffraction Simulator's pixel-centred `optics.Grid`; layouts snap to the 5 nm design grid.
 - **Honest numbers.** Compare correction methods on the held-out families only, with
   the same evaluator, and report negative results. Hyper-parameters are chosen on the
   tuning families, never on the test set.

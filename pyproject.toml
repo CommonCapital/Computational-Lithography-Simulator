@@ -23,7 +23,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Physics",
 ]
-# Project 1 supplies the sampling grid, Zernike polynomials and the
+# The Optical Diffraction Simulator (optics-diffraction) supplies the sampling grid, Zernike polynomials and the
 # angular-spectrum propagator used to cross-check defocus.
 dependencies = [
     "numpy>=1.26",

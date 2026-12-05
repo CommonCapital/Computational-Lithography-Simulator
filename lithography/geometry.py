@@ -3,7 +3,7 @@
 Conventions
 -----------
 * Lengths in metres; arrays indexed ``[y, x]`` (row = y, column = x), as in
-  Project 1's :class:`optics.Grid`.
+  the Optical Diffraction Simulator's :class:`optics.Grid`.
 * Pixel ``j`` is centred at ``x_j = (j - nx//2) dx`` and covers
   ``[x_j - dx/2, x_j + dx/2]``.
 * Every rectangle describes a region that should be **cleared** in the resist

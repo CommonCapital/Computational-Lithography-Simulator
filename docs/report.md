@@ -32,7 +32,7 @@ layouts. The Hopkins form factors $Q_{s,\mathbf f}=\sqrt{w_s}P(\mathbf f+\mathbf
 into SOCS kernels; truncation discards ≤ 1 % of the TCC trace.
 
 **Resist.** $V=D\,G_{L_d}*I-E_\text{th}$, printed where $V\ge0$; smooth version
-$C_\beta=\operatorname{sigmoid}(\beta V)$. The nominal dose is anchored by dose-to-size
+$C_\beta=\mathrm{sigmoid}(\beta V)$. The nominal dose is anchored by dose-to-size
 (decision D3).
 
 **Metrology.**
@@ -55,7 +55,7 @@ limits found by root finding. PV band: mean edge spread over |z| ≤ 75 nm and �
 * reject a step that increases the loss and halve the damping.
 
 **ILT.**
-* Parametrisation $m=\operatorname{sigmoid}(\kappa(G_{16\,\text{nm}}*\theta-\frac12))$.
+* Parametrisation $m=\mathrm{sigmoid}(\kappa(G_{16\,\text{nm}}*\theta-\frac12))$.
 * Loss = weighted mean squared error of $C_\beta$ over five focus/dose corners
   + 0.002·TV + 0.05·mean m(1−m).
 * Hand-written adjoint gradient, Adam (lr 0.05) for 150 iterations, with β from 20 to 80 and
@@ -66,7 +66,7 @@ limits found by root finding. PV band: mean edge spread over |z| ≤ 75 nm and �
 
 | Check | Result |
 |---|---|
-| Identities (clear field, coherent closed forms, cut-off, analytic grating orders, Abbe = full SOCS, shifted pupil = tilted mask, defocus symmetry, Project 1 propagator, grid independence, rasterised area) | 4 × 10⁻¹⁶ – 5 × 10⁻¹⁵ |
+| Identities (clear field, coherent closed forms, cut-off, analytic grating orders, Abbe = full SOCS, shifted pupil = tilted mask, defocus symmetry, optics-diffraction propagator, grid independence, rasterised area) | 4 × 10⁻¹⁶ – 5 × 10⁻¹⁵ |
 | Partial coherence vs continuous disk (97-point source) | 1.2 % |
 | Source refinement 0.1 → 0.05 | 0.7 % |
 | SOCS truncation (48 of 97 kernels) | 1.7 × 10⁻⁴ |

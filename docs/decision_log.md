@@ -2,20 +2,20 @@
 
 Each entry records a design choice, the alternatives considered, and the evidence behind it.
 
-## D1. Reuse Project 1 instead of re-implementing the optics basics
+## D1. Reuse the Optical Diffraction Simulator instead of re-implementing the optics basics
 
-**Decision.** Depend on `optics-diffraction` (Project 1), pinned to a commit, for `optics.Grid`
+**Decision.** Depend on `optics-diffraction` ([Optical Diffraction Simulator](https://github.com/CommonCapital/Optical-Diffraction-Simulator)), pinned to a commit, for `optics.Grid`
 (pixel-centred sampling, `[y, x]` indexing), Noll-indexed Zernike polynomials and the
 angular-spectrum propagator.
 **Why.** One sampling convention across the series, and an *independent* check: validation
-check 11 compares this project's exact-defocus pupil with Project 1's propagator (agreement
+check 11 compares this project's exact-defocus pupil with that package's propagator (agreement
 4.6 × 10⁻¹⁶).
 **Cost.** Installing pulls a Git dependency; pinning the commit keeps builds reproducible.
 
 ## D2. Pixel-aperture factor in the imaging equation
 
-**Decision.** Multiply the mask spectrum by $S(\mathbf f)=\operatorname{sinc}(f_x\Delta x)
-\operatorname{sinc}(f_y\Delta y)$.
+**Decision.** Multiply the mask spectrum by $S(\mathbf f)=\mathrm{sinc}(f_x\Delta x)
+\mathrm{sinc}(f_y\Delta y)$.
 **Why.** Without it the discrete spectrum of a pixelated mask is that of a set of Dirac samples,
 and images change with the pixel size. With it, the image of a pixel-aligned layout is
 grid-independent (check 12: 5 nm vs 5/3 nm grid agree to 1.1 × 10⁻¹⁵), and the evaluator can
@@ -53,7 +53,7 @@ memory.
 ## D6. Filter-and-project ILT parametrisation
 
 **Decision.** Optimise $\theta$ and map it to the mask by
-$m=\operatorname{sigmoid}(\kappa(G_r*\theta-\frac12))$ with $r=16$ nm, annealing κ from 4 to 32.
+$m=\mathrm{sigmoid}(\kappa(G_r*\theta-\frac12))$ with $r=16$ nm, annealing κ from 4 to 32.
 **Why.** Pixel ILT ($m=\theta$) produced features 30–35 nm wide that the binarisation and
 MRC clean-up destroyed, so post-processed EPE was poor. The ablation confirms it: without the
 blur, EPE rises from 3.4 nm to 7.1 nm. The blur sets a minimum feature size by construction,
@@ -83,7 +83,7 @@ usual process-window specification.
 
 **Decision.** The evaluator uses a 3× finer grid (5/3 nm pixels), built by nearest-neighbour
 up-sampling with a roll that keeps pixel centres aligned.
-**Why.** Project 1's grid is pixel-centred. With an even factor the fine pixel centres cannot
+**Why.** The `optics.Grid` is pixel-centred. With an even factor the fine pixel centres cannot
 coincide with the coarse ones, so the up-sampled mask would shift by half a fine pixel. With an
 odd factor every coarse pixel maps to an exact 3 × 3 block.
 

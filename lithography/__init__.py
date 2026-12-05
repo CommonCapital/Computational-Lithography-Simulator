@@ -1,6 +1,7 @@
 """Computational lithography: partially coherent imaging, resist, metrology, OPC and ILT.
 
-Project 3 of the series.
+Repository: https://github.com/CommonCapital/Computational-Lithography-Simulator
+Builds on the Optical Diffraction Simulator: https://github.com/CommonCapital/Optical-Diffraction-Simulator
 
 Public API::
 

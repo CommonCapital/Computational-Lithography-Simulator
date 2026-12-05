@@ -46,9 +46,11 @@ few diffraction orders: corners round, line ends pull back, and small contacts f
 **Computational lithography** predicts that image and then *pre-distorts the mask* so the
 printed result matches the design.
 
-This project is the third in a series and reuses Project 1's
+It is part of a semiconductor-engineering portfolio and reuses the
 [Optical Diffraction Simulator](https://github.com/CommonCapital/Optical-Diffraction-Simulator)
-(sampling grid, Zernike polynomials, angular-spectrum propagator). It provides:
+(sampling grid, Zernike polynomials, angular-spectrum propagator). The companion
+[FDTD Electromagnetic Solver](https://github.com/CommonCapital/FDTD-Electromagnetic-Solver) is the rigorous tool for the 3D mask
+effects this thin-mask model leaves out. It provides:
 
 | Stage | What the code does |
 |---|---|
@@ -176,7 +178,7 @@ process window, optimising a mask, running validation, and checking error messag
 ## Physics and mathematics
 
 All quantities are scalar (no polarisation) and the mask is a thin binary amplitude mask with
-transmission $M(\mathbf x)\in\{0,1\}$ (1 = clear). Lengths in the code are metres.
+transmission $M(\mathbf x)\in\lbrace{}0,1\rbrace{}$ (1 = clear). Lengths in the code are metres.
 
 <img src="docs/images/pipeline.png" alt="Mask, spectrum with shifted pupils, aerial image, printed resist" width="100%">
 
@@ -184,13 +186,13 @@ transmission $M(\mathbf x)\in\{0,1\}$ (1 = clear). Lengths in the code are metre
 
 The pupil passes spatial frequencies up to $\mathrm{NA}/\lambda$:
 
-$$P(\mathbf f) = \operatorname{circ}\!\Big(\frac{\lambda|\mathbf f|}{\mathrm{NA}}\Big)\,
+$$P(\mathbf f) = \mathrm{circ}\!\Big(\frac{\lambda|\mathbf f|}{\mathrm{NA}}\Big)\,
 \exp\!\big(-i\pi\lambda\,\Delta z\,|\mathbf f|^2\big)\,
 \exp\!\Big(i2\pi\sum_j c_j Z_j(\rho,\theta)\Big),\qquad \rho = \frac{\lambda|\mathbf f|}{\mathrm{NA}}$$
 
 The defocus phase is the paraxial form; `defocus_model: exact` uses
-$2\pi\Delta z\big(\sqrt{1/\lambda^2-|\mathbf f|^2}-1/\lambda\big)$, which equals Project 1's
-angular-spectrum propagator to round-off. $Z_j$ are Noll-indexed Zernike polynomials with RMS
+$2\pi\Delta z\big(\sqrt{1/\lambda^2-|\mathbf f|^2}-1/\lambda\big)$, which equals the Optical Diffraction
+Simulator's angular-spectrum propagator to round-off. $Z_j$ are Noll-indexed Zernike polynomials with RMS
 coefficients $c_j$ in waves (Z8 = x-coma, Z9 = primary spherical).
 
 ### 2. Illumination
@@ -216,7 +218,7 @@ $$A_s(\mathbf x)=\mathcal F^{-1}\!\big[P(\mathbf f+\mathbf s)\,S(\mathbf f)\,\ha
 $I_\text{clear}=\sum_s w_s|P(\mathbf s)|^2$ normalises an open frame to 1. For a pixelated mask
 the factor
 
-$$S(\mathbf f)=\operatorname{sinc}(f_x\Delta x)\,\operatorname{sinc}(f_y\Delta y)$$
+$$S(\mathbf f)=\mathrm{sinc}(f_x\Delta x)\,\mathrm{sinc}(f_y\Delta y)$$
 
 is the Fourier transform of one pixel. With it, the discrete spectrum equals the continuous
 Fourier coefficients of the pixel-aligned layout, so images do not depend on the grid.
@@ -246,7 +248,7 @@ it with a Gaussian of standard deviation $L_d$, and the resist clears where the 
 non-negative:
 
 $$V(\mathbf x)=D\,(G_{L_d}*I)(\mathbf x)-E_\text{th},\qquad
-\text{printed}=\{\mathbf x: V\ge 0\},\qquad
+\text{printed}=\lbrace{}\mathbf x: V\ge 0\rbrace{},\qquad
 C_\beta=\frac{1}{1+e^{-\beta V}} .$$
 
 $C_\beta$ is the smooth resist used by ILT. **Dose anchoring:** at the nominal dose a reference
@@ -275,7 +277,7 @@ window $[D_\text{lo}(z), D_\text{hi}(z)]$ keeps CD within ±10 %; it is found by
 on the exact clearing condition. For a focus interval $[z_a, z_b]$ the usable latitude is
 $\min D_\text{hi}-\max D_\text{lo}$, and
 
-$$\mathrm{DOF}(\mathrm{EL}) = \max\{\,z_b-z_a : \min_{[z_a,z_b]}D_\text{hi}-\max_{[z_a,z_b]}D_\text{lo}\ \ge\ \mathrm{EL}\,\}.$$
+$$\mathrm{DOF}(\mathrm{EL}) = \max\lbrace{}\,z_b-z_a : \min_{[z_a,z_b]}D_\text{hi}-\max_{[z_a,z_b]}D_\text{lo}\ \ge\ \mathrm{EL}\,\rbrace{}.$$
 
 The **EL–DOF frontier** plots this curve. For 2D layouts a focus/dose condition *passes* when
 every CD site is within ±10 %, no feature is missing or bridged and no EPE site is missing. The
@@ -290,7 +292,7 @@ normal by a bias $b_j$; the mask is the target plus or minus an area-weighted st
 $|b_j|$. Every iteration images the mask at nominal focus and dose, measures the EPE $e_j$ at the
 fragment's control point and updates
 
-$$b_j \leftarrow \operatorname{clip}\Big(b_j-\eta\,\frac{e_j}{s_j},\ b_j^{\min},\ b_j^{\max}\Big),$$
+$$b_j \leftarrow \mathrm{clip}\Big(b_j-\eta\,\frac{e_j}{s_j},\ b_j^{\min},\ b_j^{\max}\Big),$$
 
 with damping $\eta=0.7$. The local MEEF $s_j=\partial e_j/\partial b_j$ comes from one extra
 image with every bias moved by 2 nm. The limits $b_j^{\min},b_j^{\max}$ come from the mask
@@ -303,7 +305,7 @@ evaluation sites is reverted and the damping halved, so the objective never incr
 The mask is a free pixel field $\theta\in[0,1]^{N}$ mapped through a blur and a projection
 (the "filter-and-project" scheme from topology optimisation):
 
-$$m=\operatorname{sigmoid}\big(\kappa\,(G_r*\theta-\tfrac12)\big),\qquad r=16\ \text{nm},$$
+$$m=\mathrm{sigmoid}\big(\kappa\,(G_r*\theta-\tfrac12)\big),\qquad r=16\ \text{nm},$$
 
 so features narrower than the blur cannot form. The loss sums over focus/dose corners $c$:
 
@@ -350,7 +352,7 @@ closed-form results and exact identities:
 | 8 | Shifted-pupil Abbe = the manual's tilted-mask form | 4.4 × 10⁻¹⁶ | 10⁻¹² |
 | 9 | Default SOCS truncation (48 of 97 kernels) vs Abbe | 1.7 × 10⁻⁴ | 10⁻³ |
 | 10 | Defocus symmetry $I(+z)=I(-z)$ (symmetric source, no aberrations) | 5.0 × 10⁻¹⁶ | 10⁻¹² |
-| 11 | Exact defocus = Project 1 angular-spectrum propagator | 4.6 × 10⁻¹⁶ | 10⁻¹² |
+| 11 | Exact defocus = Optical Diffraction Simulator's angular-spectrum propagator | 4.6 × 10⁻¹⁶ | 10⁻¹² |
 | 12 | Grid independence with the pixel factor (5 nm vs 5/3 nm grid) | 1.1 × 10⁻¹⁵ | 10⁻¹² |
 | 13 | Area-weighted rasterisation of an off-grid rectangle conserves area | 2.2 × 10⁻¹⁶ | 10⁻¹² |
 | 14 | CD of a cosine profile vs the arccos formula [nm] | 6.6 × 10⁻¹⁴ | 10⁻⁶ |

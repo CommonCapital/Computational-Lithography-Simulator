@@ -148,8 +148,8 @@ def check_defocus_symmetry():
     return float(err), 1e-12, "I(+dz) = I(-dz) for a real mask and symmetric source"
 
 
-def check_defocus_project1():
-    """Exact-defocus pupil vs Project 1's angular-spectrum propagator."""
+def check_defocus_angular_spectrum():
+    """Exact-defocus pupil vs optics-diffraction's angular-spectrum propagator."""
     opt = Optics(defocus_model="exact")
     M = _test_mask(G256)
     fx = np.fft.fftfreq(G256.nx, G256.dx)
@@ -278,7 +278,11 @@ CHECKS = [
     Check("abbe_tilted", "Shifted pupil = tilted mask", check_abbe_tilted),
     Check("socs_truncation", "SOCS truncation error", check_socs_truncation),
     Check("defocus_symmetry", "Defocus symmetry", check_defocus_symmetry),
-    Check("defocus_project1", "Defocus vs Project 1 propagator", check_defocus_project1),
+    Check(
+        "defocus_angular_spectrum",
+        "Defocus vs optics-diffraction propagator",
+        check_defocus_angular_spectrum,
+    ),
     Check("grid_independence", "Grid independence (pixel factor)", check_grid_independence),
     Check("rasterization", "Rasterisation area", check_rasterization),
     Check("cd_metrology", "CD metrology on a cosine", check_cd_metrology),
