@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- `measure_cd` crashed (`zero-size array to reduction operation maximum`) when every
+  edge crossing of a profile lay on one side of the CD site, which happens when the
+  measured feature fills most of the period (e.g. a line-end gap at extreme defocus and
+  dose). The bracketing edge is now found by wrapping around the period. Results for
+  all profiles that did not crash are unchanged. Found by the OPC vs ILT regime study.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added

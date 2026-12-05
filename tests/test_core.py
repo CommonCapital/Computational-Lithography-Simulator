@@ -290,6 +290,19 @@ def test_measure_cd_tones(grid):
     assert measure_cd(np.ones(grid.shape), grid, CDSite("b", 0, 0, "x", 1))["bridged"]
 
 
+def test_measure_cd_all_crossings_on_one_side(grid):
+    """Regression: a feature that fills most of the period, with the only opposite-tone
+    sliver entirely to one side of the site, used to crash (empty max). The CD is the
+    periodic span between the sliver's two edges, the long way round."""
+    X, _ = grid.mesh()
+    w = grid.width
+    sliver = np.abs(X - 0.15 * w) < 0.02 * w  # 0.04 w wide, centred right of the site
+    V = 0.5 - sliver.astype(float)  # +0.5 everywhere except the sliver
+    r = measure_cd(V, grid, CDSite("wide", 0, 0, "x", 1), exact=False)
+    assert not (r["missing"] or r["bridged"])
+    assert r["cd"] == pytest.approx(0.96 * w, abs=2 * grid.dx)
+
+
 def test_iou_topology_vertices(grid):
     T = _bar(grid)
     assert iou(T, T) == 1.0

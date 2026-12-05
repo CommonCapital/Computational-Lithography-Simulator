@@ -341,8 +341,10 @@ def measure_cd(
         res["cd"] = n * d
         return res
     rel = (xs - c + n / 2) % n - n / 2  # signed distance to the centre, periodic
-    left = rel[rel < 0].max()
-    right = rel[rel >= 0].min()
+    # nearest crossing on each side; when every crossing lies on one side (the feature
+    # covers most of the period), the bracketing edge is reached by wrapping around
+    left = rel[rel < 0].max() if np.any(rel < 0) else rel.max() - n
+    right = rel[rel >= 0].min() if np.any(rel >= 0) else rel.min() + n
     res["cd"] = float((right - left) * d)
     if prof_I is not None:
         xl, xr = c + left, c + right
