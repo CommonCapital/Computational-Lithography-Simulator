@@ -1,0 +1,129 @@
+{
+  "summary": {
+    "pattern": "ls_100_200",
+    "grid": [
+      240,
+      256,
+      5e-09
+    ],
+    "source_points": 97,
+    "socs_kernels": 48,
+    "socs_discarded": 0.009753027167852217,
+    "dose_nominal": 1.633698571464126,
+    "clearing_level": 0.30605401065626103,
+    "k1": 0.4404145077720208,
+    "I_max": 0.4875515902034074,
+    "I_min": 0.12615904164260397,
+    "iou": 1.0,
+    "topology_ok": true,
+    "sites": [
+      {
+        "site": "line",
+        "target_nm": 100.0,
+        "cd_nm": 99.99999999999999,
+        "error_nm": -1.3234889800848441e-14,
+        "nils": 1.8605521539888055,
+        "missing": false,
+        "bridged": false
+      }
+    ],
+    "dof_nm": {
+      "EL>=0%": 450.0,
+      "EL>=5%": 360.0,
+      "EL>=8%": 310.0,
+      "EL>=10%": 270.0
+    },
+    "cd_vs_focus_nm": [
+      100.2036041687814,
+      100.11732037658668,
+      100.06530865277817,
+      100.03377104206074,
+      100.01434062819327,
+      100.00351302145589,
+      99.99999999999999,
+      100.00351302145596,
+      100.01434062819327,
+      100.0337710420608,
+      100.06530865277809,
+      100.11732037658653,
+      100.20360416878134
+    ],
+    "max_el_percent": 18.68708908397777,
+    "runtime_s": 6.069192665998344
+  },
+  "metadata": {
+    "timestamp_utc": "2026-12-05T16:13:28+00:00",
+    "git_commit": "unversioned",
+    "seed": null,
+    "config": {
+      "name": "duv_line_space",
+      "grid": {
+        "nx": 240,
+        "ny": 256,
+        "pixel": 5e-09
+      },
+      "optics": {
+        "wavelength": 1.93e-07,
+        "NA": 0.85,
+        "defocus_model": "paraxial"
+      },
+      "source": {
+        "kind": "disk",
+        "sigma": 0.5,
+        "step": 0.1
+      },
+      "imaging": {
+        "kernel_tol": 0.01,
+        "pixel_correction": true
+      },
+      "resist": {
+        "threshold": 0.5,
+        "dose": "anchor",
+        "diffusion": 0
+      },
+      "pattern": {
+        "type": "line_space",
+        "space_nm": 100,
+        "pitch_nm": 200
+      },
+      "sweep": {
+        "focus_nm": [
+          -150,
+          150,
+          13
+        ],
+        "dose": [
+          0.9,
+          1.1,
+          21
+        ],
+        "focus_fine_nm": [
+          -250,
+          250,
+          101
+        ]
+      },
+      "process_window": {
+        "cd_tol": 0.1
+      },
+      "output": {
+        "dir": "results/duv"
+      }
+    },
+    "versions": {
+      "python": "3.12.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "optics-diffraction": "1.0.0",
+      "scikit-image": "0.26.0",
+      "torch": "2.15.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 8
+    }
+  }
+}

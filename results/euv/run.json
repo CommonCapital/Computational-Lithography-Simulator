@@ -1,0 +1,125 @@
+{
+  "summary": {
+    "pattern": "ls_20_40",
+    "grid": [
+      240,
+      64,
+      1e-09
+    ],
+    "source_points": 232,
+    "socs_kernels": 53,
+    "socs_discarded": 0.009937571778978083,
+    "dose_nominal": 1.544833074981175,
+    "clearing_level": 0.3236595643228916,
+    "k1": 0.48888888888888893,
+    "I_max": 0.5553448294406994,
+    "I_min": 0.09188885373476827,
+    "iou": 1.0,
+    "topology_ok": true,
+    "sites": [
+      {
+        "site": "line",
+        "target_nm": 20.0,
+        "cd_nm": 19.99999999999973,
+        "error_nm": -2.6800651846718097e-13,
+        "nils": 2.2561509400399773,
+        "missing": false,
+        "bridged": false
+      }
+    ],
+    "dof_nm": {
+      "EL>=0%": 480.00000000000006,
+      "EL>=5%": 330.0,
+      "EL>=8%": 280.0,
+      "EL>=10%": 240.00000000000003
+    },
+    "cd_vs_focus_nm": [
+      20.03577389864374,
+      20.026738211846492,
+      20.02023355108473,
+      20.00848992547712,
+      19.99999999999973,
+      20.00848992547712,
+      20.02023355108473,
+      20.026738211846492,
+      20.03577389864374
+    ],
+    "max_el_percent": 20.31360061619142,
+    "runtime_s": 3.328717834001509
+  },
+  "metadata": {
+    "timestamp_utc": "2026-12-05T16:13:34+00:00",
+    "git_commit": "unversioned",
+    "seed": null,
+    "config": {
+      "name": "euv_like_line_space",
+      "grid": {
+        "nx": 240,
+        "ny": 64,
+        "pixel": 1e-09
+      },
+      "optics": {
+        "wavelength": 1.35e-08,
+        "NA": 0.33,
+        "defocus_model": "paraxial"
+      },
+      "source": {
+        "kind": "annulus",
+        "sigma": 0.9,
+        "sigma_in": 0.5,
+        "step": 0.1
+      },
+      "imaging": {
+        "kernel_tol": 0.01
+      },
+      "resist": {
+        "threshold": 0.5,
+        "dose": "anchor",
+        "diffusion": 3e-09
+      },
+      "pattern": {
+        "type": "line_space",
+        "space_nm": 20,
+        "pitch_nm": 40
+      },
+      "sweep": {
+        "focus_nm": [
+          -80,
+          80,
+          9
+        ],
+        "dose": [
+          0.9,
+          1.1,
+          21
+        ],
+        "focus_fine_nm": [
+          -250,
+          250,
+          101
+        ]
+      },
+      "process_window": {
+        "cd_tol": 0.1
+      },
+      "output": {
+        "dir": "results/euv"
+      }
+    },
+    "versions": {
+      "python": "3.12.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "optics-diffraction": "1.0.0",
+      "scikit-image": "0.26.0",
+      "torch": "2.15.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 8
+    }
+  }
+}

@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install (CPU PyTorch for the autograd cross-check)
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev]"
+          lithography info
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Physics, optimisation, CLI and front-end tests (incl. slow)
+        run: pytest -q -m "not e2e"
+      - name: Validation suite and CLI smoke test
+        run: |
+          lithography validate
+          lithography simulate --config configs/duv.yaml --out /tmp/ci_duv --no-plots
+          lithography optimize --config configs/opc.yaml --out /tmp/ci_opc --no-plots
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev]"
+          python -m playwright install --with-deps chromium
+      - name: Browser end-to-end tests
+        run: pytest -m e2e -q
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: tests/e2e/artifacts/

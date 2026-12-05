@@ -1,0 +1,216 @@
+{
+  "summary": {
+    "pattern": "contacts_1",
+    "dose_nominal": 1.685737860297195,
+    "methods": {
+      "baseline": {
+        "epe_rms_nm": 15.666124404549292,
+        "epe_mean_nm": -15.576196927151354,
+        "epe_p95_nm": 19.07322536115004,
+        "epe_max_nm": 19.22145033906909,
+        "epe_missing": 0,
+        "epe_sites": 64,
+        "iou": 0.46199845679012347,
+        "topology_ok": true,
+        "missing_features": 0,
+        "bridges": 0,
+        "extra_prints": 0,
+        "cd_err_corner_hole_nm": -27.895607642375552,
+        "nils_corner_hole": 2.0327364430990453,
+        "cd_err_mid_hole_nm": -27.895607642375552,
+        "nils_mid_hole": 2.0327364430990453,
+        "cd_err_max_nm": 27.895607642375552,
+        "mrc_violations": 0,
+        "vertices": 16,
+        "mask_area_um2": 0.057600000000000005,
+        "pw_pass_fraction": 0.0,
+        "pw_pass_epe5": 0.0,
+        "pw_pass_epe10": 0.0,
+        "dof_nominal_nm": 0.0,
+        "pvband_nm": 9.283408669852577,
+        "eval_seconds": 9.866981332999785,
+        "method": "baseline",
+        "pattern": "contacts_1",
+        "family": "contacts",
+        "split": "heldout",
+        "evaluations": 0,
+        "runtime_s": 9.916000635712408e-06
+      },
+      "opc": {
+        "epe_rms_nm": 1.5710543797181058,
+        "epe_mean_nm": 0.655867298659576,
+        "epe_p95_nm": 2.6255634869226703,
+        "epe_max_nm": 2.6266334194214727,
+        "epe_missing": 0,
+        "epe_sites": 64,
+        "iou": 0.8119755911517925,
+        "topology_ok": true,
+        "missing_features": 0,
+        "bridges": 0,
+        "extra_prints": 0,
+        "cd_err_corner_hole_nm": 3.7453470000232665,
+        "nils_corner_hole": 2.7408216776830345,
+        "cd_err_mid_hole_nm": 3.7453470000232665,
+        "nils_mid_hole": 2.7408216776830345,
+        "cd_err_max_nm": 3.7453470000232665,
+        "mrc_violations": 0,
+        "vertices": 112,
+        "mask_area_um2": 0.07146666666666666,
+        "pw_pass_fraction": 0.7482517482517482,
+        "pw_pass_epe5": 0.3146853146853147,
+        "pw_pass_epe10": 0.7202797202797203,
+        "dof_nominal_nm": 200.00000000000003,
+        "pvband_nm": 6.378212412258536,
+        "eval_seconds": 9.84146766699996,
+        "method": "opc",
+        "pattern": "contacts_1",
+        "family": "contacts",
+        "split": "heldout",
+        "evaluations": 25,
+        "runtime_s": 0.9025487500002782
+      },
+      "ilt": {
+        "epe_rms_nm": 3.6745744570232075,
+        "epe_mean_nm": 3.4739047182792278,
+        "epe_p95_nm": 4.997000965502631,
+        "epe_max_nm": 4.9998395149971735,
+        "epe_missing": 0,
+        "epe_sites": 64,
+        "iou": 0.830925925925926,
+        "topology_ok": true,
+        "missing_features": 0,
+        "bridges": 0,
+        "extra_prints": 0,
+        "cd_err_corner_hole_nm": 9.275576824587667,
+        "nils_corner_hole": 2.8785732937283424,
+        "cd_err_mid_hole_nm": 9.275576824587667,
+        "nils_mid_hole": 2.8785732937283424,
+        "cd_err_max_nm": 9.275576824587667,
+        "mrc_violations": 0,
+        "vertices": 136,
+        "mask_area_um2": 0.07440000000000001,
+        "pw_pass_fraction": 0.7482517482517482,
+        "pw_pass_epe5": 0.44755244755244755,
+        "pw_pass_epe10": 0.8741258741258742,
+        "dof_nominal_nm": 250.00000000000003,
+        "pvband_nm": 5.989529298018287,
+        "eval_seconds": 5.92791600000055,
+        "method": "ilt",
+        "pattern": "contacts_1",
+        "family": "contacts",
+        "split": "heldout",
+        "evaluations": 600,
+        "runtime_s": 9.331461084000694,
+        "mrc_before_cleanup": 8
+      }
+    },
+    "runtime_s": 35.94036016700011
+  },
+  "metadata": {
+    "timestamp_utc": "2026-12-05T16:16:24+00:00",
+    "git_commit": "unversioned",
+    "seed": null,
+    "config": {
+      "name": "ilt_contacts",
+      "grid": {
+        "nx": 256,
+        "ny": 256,
+        "pixel": 5e-09
+      },
+      "optics": {
+        "wavelength": 1.93e-07,
+        "NA": 0.85,
+        "defocus_model": "paraxial"
+      },
+      "source": {
+        "kind": "disk",
+        "sigma": 0.5,
+        "step": 0.1
+      },
+      "imaging": {
+        "kernel_tol": 0.03
+      },
+      "resist": {
+        "threshold": 0.5,
+        "dose": "anchor",
+        "diffusion": 0
+      },
+      "anchor": {
+        "pattern": {
+          "type": "anchor_trenches"
+        }
+      },
+      "pattern": {
+        "type": "family",
+        "family": "contacts",
+        "seed": 1
+      },
+      "methods": [
+        "baseline",
+        "opc",
+        "ilt"
+      ],
+      "mrc": {
+        "min_width": 4e-08,
+        "min_space": 4e-08
+      },
+      "opc": {
+        "fragment_length": 4e-08,
+        "iterations": 25,
+        "damping": 0.7,
+        "max_bias": 4e-08
+      },
+      "ilt": {
+        "iterations": 150,
+        "lr": 0.05,
+        "beta": [
+          20,
+          80
+        ],
+        "kappa": [
+          4,
+          32
+        ],
+        "filter_sigma": 1.2e-08,
+        "tv_weight": 0.002,
+        "bin_weight": 0.05,
+        "corners": {
+          "focus": 5e-08,
+          "dose": 0.05
+        }
+      },
+      "evaluation": {
+        "factor": 3,
+        "focus_nm": [
+          -150,
+          150,
+          13
+        ],
+        "dose": [
+          0.9,
+          1.1,
+          11
+        ],
+        "cd_tol": 0.1
+      },
+      "output": {
+        "dir": "results/ilt_contacts"
+      }
+    },
+    "versions": {
+      "python": "3.12.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "optics-diffraction": "1.0.0",
+      "scikit-image": "0.26.0",
+      "torch": "2.15.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 8
+    }
+  }
+}

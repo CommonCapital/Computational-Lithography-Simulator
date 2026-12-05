@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Computational Lithography Simulator: partially coherent imaging, process windows, edge-based OPC and adjoint inverse lithography"
+type: software
+authors:
+  - name: "CommonCapital"
+version: 1.0.0
+date-released: 2026-12-05
+license: MIT
+repository-code: "https://github.com/CommonCapital/Computational-Lithography-Simulator"
+url: "https://github.com/CommonCapital/Computational-Lithography-Simulator"
+keywords:
+  - computational lithography
+  - optical proximity correction
+  - inverse lithography technology
+  - Hopkins imaging
+  - SOCS
+  - process window
+abstract: >-
+  A tested Python library and interactive Streamlit app for optical projection
+  lithography. It forms partially coherent aerial images with the Abbe and
+  Hopkins/SOCS methods, applies a threshold resist with acid diffusion, measures
+  CD, NILS, edge-placement error and focus-exposure process windows, and corrects
+  masks with edge-based OPC and adjoint-gradient inverse lithography. Every
+  imaging identity and the ILT gradient are validated against closed-form
+  results, finite differences and PyTorch autograd, and the two correction
+  methods are compared on held-out layouts with bootstrap confidence intervals.

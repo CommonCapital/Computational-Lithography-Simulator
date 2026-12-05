@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "pattern": "elbows_0",
+    "dose_nominal": 1.685737860297195,
+    "methods": {
+      "baseline": {
+        "epe_rms_nm": 7.549236053471042,
+        "epe_mean_nm": 2.2573000247901334,
+        "epe_p95_nm": 18.50725423086652,
+        "epe_max_nm": 23.39840162367935,
+        "epe_missing": 0,
+        "epe_sites": 154,
+        "iou": 0.8490172646138981,
+        "topology_ok": true,
+        "missing_features": 0,
+        "bridges": 0,
+        "extra_prints": 0,
+        "cd_err_h_arm_nm": 8.465360267670299,
+        "nils_h_arm": 3.5323015416062855,
+        "cd_err_v_arm_nm": 8.856306269905653,
+        "nils_v_arm": 3.5420795915450896,
+        "cd_err_max_nm": 8.856306269905653,
+        "mrc_violations": 0,
+        "vertices": 6,
+        "mask_area_um2": 0.101775,
+        "pw_pass_fraction": 0.8111888111888111,
+        "pw_pass_epe5": 0.0,
+        "pw_pass_epe10": 0.0,
+        "dof_nominal_nm": 300.00000000000006,
+        "pvband_nm": 4.000983001516825,
+        "eval_seconds": 9.552472166998996,
+        "method": "baseline",
+        "pattern": "elbows_0",
+        "family": "elbows",
+        "split": "heldout",
+        "evaluations": 0,
+        "runtime_s": 2.045800101768691e-05
+      },
+      "opc": {
+        "epe_rms_nm": 2.413941934334096,
+        "epe_mean_nm": 0.5639424028549579,
+        "epe_p95_nm": 4.670928072110761,
+        "epe_max_nm": 5.132471448726408,
+        "epe_missing": 0,
+        "epe_sites": 154,
+        "iou": 0.9360926270960873,
+        "topology_ok": true,
+        "missing_features": 0,
+        "bridges": 0,
+        "extra_prints": 0,
+        "cd_err_h_arm_nm": -0.6765616376578598,
+        "nils_h_arm": 3.262361238020472,
+        "cd_err_v_arm_nm": -0.7972042536511126,
+        "nils_v_arm": 3.2590742675299875,
+        "cd_err_max_nm": 0.7972042536511126,
+        "mrc_violations": 0,
+        "vertices": 96,
+        "mask_area_um2": 0.10208333333333333,
+        "pw_pass_fraction": 0.8741258741258742,
+        "pw_pass_epe5": 0.04195804195804196,
+        "pw_pass_epe10": 0.6923076923076923,
+        "dof_nominal_nm": 300.00000000000006,
+        "pvband_nm": 4.327157910576486,
+        "eval_seconds": 8.06693500000074,
+        "method": "opc",
+        "pattern": "elbows_0",
+        "family": "elbows",
+        "split": "heldout",
+        "evaluations": 31,
+        "runtime_s": 0.9084742499999265
+      }
+    },
+    "runtime_s": 18.624419875000967
+  },
+  "metadata": {
+    "timestamp_utc": "2026-12-05T16:15:41+00:00",
+    "git_commit": "unversioned",
+    "seed": null,
+    "config": {
+      "name": "opc_elbow",
+      "grid": {
+        "nx": 256,
+        "ny": 256,
+        "pixel": 5e-09
+      },
+      "optics": {
+        "wavelength": 1.93e-07,
+        "NA": 0.85
+      },
+      "source": {
+        "kind": "disk",
+        "sigma": 0.5,
+        "step": 0.1
+      },
+      "imaging": {
+        "kernel_tol": 0.03
+      },
+      "resist": {
+        "threshold": 0.5,
+        "dose": "anchor"
+      },
+      "anchor": {
+        "pattern": {
+          "type": "anchor_trenches"
+        }
+      },
+      "pattern": {
+        "type": "family",
+        "family": "elbows",
+        "seed": 0
+      },
+      "methods": [
+        "baseline",
+        "opc"
+      ],
+      "mrc": {
+        "min_width": 4e-08,
+        "min_space": 4e-08
+      },
+      "opc": {
+        "fragment_length": 4e-08,
+        "iterations": 25,
+        "damping": 0.7,
+        "max_bias": 4e-08
+      },
+      "evaluation": {
+        "factor": 3,
+        "focus_nm": [
+          -150,
+          150,
+          13
+        ],
+        "dose": [
+          0.9,
+          1.1,
+          11
+        ],
+        "cd_tol": 0.1
+      },
+      "output": {
+        "dir": "results/opc_elbow"
+      }
+    },
+    "versions": {
+      "python": "3.12.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "optics-diffraction": "1.0.0",
+      "scikit-image": "0.26.0",
+      "torch": "2.15.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 8
+    }
+  }
+}

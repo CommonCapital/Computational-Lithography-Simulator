@@ -1,0 +1,25 @@
+# Baseline vs edge-based OPC vs multi-corner ILT on a 2x2 contact-hole array.
+# Optimisation: 256^2 grid, 5 nm pixels, SOCS truncated to 3 % of the TCC trace.
+# Evaluation: 3x finer grid (5/3 nm), accurate SOCS (1 %), 13 foci x 11 doses.
+name: ilt_contacts
+grid: {nx: 256, ny: 256, pixel: 5e-9}
+optics: {wavelength: 193e-9, NA: 0.85, defocus_model: paraxial}
+source: {kind: disk, sigma: 0.5, step: 0.1}
+imaging: {kernel_tol: 3e-2}
+resist: {threshold: 0.5, dose: anchor, diffusion: 0}
+anchor: {pattern: {type: anchor_trenches}}   # dose-to-size of 100 nm trenches at 200 nm pitch
+pattern: {type: family, family: contacts, seed: 1}
+methods: [baseline, opc, ilt]
+mrc: {min_width: 40e-9, min_space: 40e-9}
+opc: {fragment_length: 40e-9, iterations: 25, damping: 0.7, max_bias: 40e-9}
+ilt:
+  iterations: 150
+  lr: 0.05
+  beta: [20, 80]          # resist sigmoid steepness, raised geometrically
+  kappa: [4, 32]          # mask projection steepness
+  filter_sigma: 12e-9     # minimum-length-scale filter
+  tv_weight: 0.002
+  bin_weight: 0.05
+  corners: {focus: 50e-9, dose: 0.05}   # nominal (0.5) + 4 focus/dose corners
+evaluation: {factor: 3, focus_nm: [-150, 150, 13], dose: [0.9, 1.1, 11], cd_tol: 0.10}
+output: {dir: results/ilt_contacts}

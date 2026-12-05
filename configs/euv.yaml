@@ -1,0 +1,17 @@
+# Educational EUV-like scenario: 13.5 nm, NA 0.33, 20 nm half-pitch lines,
+# 1 nm pixels. This is a scalar, transmissive, thin-mask approximation; real EUV
+# needs reflective multilayer masks, oblique (6 deg) incidence, mask 3D effects,
+# polarisation and calibrated resist (stochastics) - none of which are modelled.
+name: euv_like_line_space
+grid: {nx: 240, ny: 64, pixel: 1e-9}
+optics: {wavelength: 13.5e-9, NA: 0.33, defocus_model: paraxial}
+source: {kind: annulus, sigma: 0.9, sigma_in: 0.5, step: 0.1}
+imaging: {kernel_tol: 1e-2}
+resist: {threshold: 0.5, dose: anchor, diffusion: 3e-9}
+pattern: {type: line_space, space_nm: 20, pitch_nm: 40}
+sweep:
+  focus_nm: [-80, 80, 9]
+  dose: [0.9, 1.1, 21]
+  focus_fine_nm: [-250, 250, 101]
+process_window: {cd_tol: 0.10}
+output: {dir: results/euv}

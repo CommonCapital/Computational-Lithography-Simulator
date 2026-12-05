@@ -1,0 +1,18 @@
+# Manual reference experiment: 193 nm, NA 0.85, disk sigma 0.5, 5 nm pixels,
+# 100 nm line / 100 nm space, focus -150..150 nm, relative dose 0.9-1.1.
+# The tile is 240 x 256 pixels (1.2 um wide) so that it holds exactly six
+# periods: a 256-pixel tile (1.28 um) would put a seam into the periodic
+# grating (see docs/decision_log.md, D4).
+name: duv_line_space
+grid: {nx: 240, ny: 256, pixel: 5e-9}
+optics: {wavelength: 193e-9, NA: 0.85, defocus_model: paraxial}
+source: {kind: disk, sigma: 0.5, step: 0.1}
+imaging: {kernel_tol: 1e-2, pixel_correction: true}
+resist: {threshold: 0.5, dose: anchor, diffusion: 0}
+pattern: {type: line_space, space_nm: 100, pitch_nm: 200}
+sweep:
+  focus_nm: [-150, 150, 13]
+  dose: [0.9, 1.1, 21]
+  focus_fine_nm: [-250, 250, 101]
+process_window: {cd_tol: 0.10}
+output: {dir: results/duv}

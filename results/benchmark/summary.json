@@ -1,0 +1,386 @@
+{
+  "chosen": {
+    "ilt_filter_sigma_nm": 16.0,
+    "ilt_tv_weight": 0.002,
+    "opc_fragment_nm": 40.0
+  },
+  "dose_anchor": 1.685737860297195,
+  "tuning_scores": {
+    "ilt": {
+      "(8.0, 0.002)": [
+        -0.6714285714285716,
+        1.597766309260545
+      ],
+      "(8.0, 0.01)": [
+        -0.6904761904761906,
+        1.5823816869333764
+      ],
+      "(12.0, 0.002)": [
+        -0.7000000000000001,
+        2.190601888545549
+      ],
+      "(12.0, 0.01)": [
+        -0.7000000000000001,
+        2.211820141560732
+      ],
+      "(16.0, 0.002)": [
+        -0.7047619047619048,
+        2.345629987873491
+      ],
+      "(16.0, 0.01)": [
+        -0.7047619047619048,
+        2.371008980614769
+      ]
+    },
+    "opc": {
+      "(29.999999999999996,)": [
+        -0.7238095238095239,
+        1.6028374176520206
+      ],
+      "(40.0,)": [
+        -0.7476190476190476,
+        1.9278725463594837
+      ],
+      "(59.99999999999999,)": [
+        -0.7476190476190476,
+        2.227622413506035
+      ]
+    }
+  },
+  "methods": {
+    "baseline": {
+      "median_epe_rms_nm": 12.856896630016983,
+      "median_epe_p95_nm": 30.631138671649982,
+      "mean_pw_pass_fraction": 0.1916083916083916,
+      "mean_pw_pass_epe5": 0.0,
+      "mean_pw_pass_epe10": 0.0,
+      "median_dof_nominal_nm": 0.0,
+      "median_pvband_nm": 5.12105432742677,
+      "median_iou": 0.7351038181704475,
+      "topology_ok": 17,
+      "mrc_violations_total": 0,
+      "median_vertices": 8.0,
+      "median_evaluations": 0.0,
+      "median_runtime_s": 1.172949941974366e-05,
+      "median_epe_improvement": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "opc": {
+      "median_epe_rms_nm": 2.983228043016185,
+      "median_epe_p95_nm": 5.24297319050935,
+      "mean_pw_pass_fraction": 0.5909090909090909,
+      "mean_pw_pass_epe5": 0.039860139860139865,
+      "mean_pw_pass_epe10": 0.39755244755244756,
+      "median_dof_nominal_nm": 200.0,
+      "median_pvband_nm": 5.810233349756128,
+      "median_iou": 0.9067259294986736,
+      "topology_ok": 20,
+      "mrc_violations_total": 6,
+      "median_vertices": 91.0,
+      "median_evaluations": 34.0,
+      "median_runtime_s": 0.780683437499647,
+      "median_epe_improvement": [
+        0.7817060869256316,
+        0.7509860095406109,
+        0.8203684402425806
+      ]
+    },
+    "ilt_nom": {
+      "median_epe_rms_nm": 2.6718659420393864,
+      "median_epe_p95_nm": 5.003515877295525,
+      "mean_pw_pass_fraction": 0.543006993006993,
+      "mean_pw_pass_epe5": 0.10314685314685315,
+      "mean_pw_pass_epe10": 0.3769230769230769,
+      "median_dof_nominal_nm": 200.0,
+      "median_pvband_nm": 6.377553669388863,
+      "median_iou": 0.9096502273417895,
+      "topology_ok": 19,
+      "mrc_violations_total": 43,
+      "median_vertices": 306.0,
+      "median_evaluations": 300.0,
+      "median_runtime_s": 3.8321027500005584,
+      "median_epe_improvement": [
+        0.8174506590486308,
+        0.759440223290295,
+        0.8427799776617901
+      ]
+    },
+    "ilt_eq": {
+      "median_epe_rms_nm": 6.114188985142681,
+      "median_epe_p95_nm": 9.937778869321974,
+      "mean_pw_pass_fraction": 0.34440559440559443,
+      "mean_pw_pass_epe5": 0.03076923076923077,
+      "mean_pw_pass_epe10": 0.11888111888111888,
+      "median_dof_nominal_nm": 0.0,
+      "median_pvband_nm": 5.236610018694362,
+      "median_iou": 0.8292268738713736,
+      "topology_ok": 20,
+      "mrc_violations_total": 1,
+      "median_vertices": 136.0,
+      "median_evaluations": 33.0,
+      "median_runtime_s": 0.4422984164993977,
+      "median_epe_improvement": [
+        0.5079455060880742,
+        0.4307185036690357,
+        0.5725163038023589
+      ]
+    },
+    "ilt_pw": {
+      "median_epe_rms_nm": 3.234330782276285,
+      "median_epe_p95_nm": 5.744210466547918,
+      "mean_pw_pass_fraction": 0.5618881118881119,
+      "mean_pw_pass_epe5": 0.10034965034965035,
+      "mean_pw_pass_epe10": 0.3748251748251748,
+      "median_dof_nominal_nm": 200.0,
+      "median_pvband_nm": 6.33799461162317,
+      "median_iou": 0.9089292533205944,
+      "topology_ok": 19,
+      "mrc_violations_total": 44,
+      "median_vertices": 300.0,
+      "median_evaluations": 600.0,
+      "median_runtime_s": 7.563482936999208,
+      "median_epe_improvement": [
+        0.799310014282163,
+        0.761146551332065,
+        0.8286220414970635
+      ]
+    }
+  },
+  "paired": {
+    "ilt_pw - opc": {
+      "pw_pass_fraction": [
+        -0.029020979020979016,
+        -0.10069930069930069,
+        0.03671328671328672
+      ],
+      "epe_rms_nm": [
+        0.06373489234434881,
+        -0.3724473908601056,
+        0.68410485937065
+      ],
+      "pvband_nm": [
+        0.21690092983416775,
+        -0.09522685716014623,
+        0.40814998241198275
+      ]
+    },
+    "ilt_nom - opc": {
+      "pw_pass_fraction": [
+        -0.04790209790209791,
+        -0.09545454545454546,
+        -0.00664335664335664
+      ],
+      "epe_rms_nm": [
+        -0.25906346701461136,
+        -0.9378615518708369,
+        0.12695575752712673
+      ],
+      "pvband_nm": [
+        0.39114005744781055,
+        0.25529144417543126,
+        0.4949470414187309
+      ]
+    },
+    "ilt_eq - opc": {
+      "pw_pass_fraction": [
+        -0.2465034965034965,
+        -0.3514073426573427,
+        -0.14405594405594407
+      ],
+      "epe_rms_nm": [
+        3.3681366752917365,
+        2.6776643963117897,
+        3.6897345254554677
+      ],
+      "pvband_nm": [
+        -0.4385578647979962,
+        -0.6755035678275307,
+        -0.3464320965294698
+      ]
+    },
+    "ilt_pw - ilt_nom": {
+      "pw_pass_fraction": [
+        0.018881118881118885,
+        -0.05629370629370628,
+        0.08951048951048952
+      ],
+      "epe_rms_nm": [
+        0.2462992298223684,
+        -0.22802684795225336,
+        0.5768627424636912
+      ],
+      "pvband_nm": [
+        -0.187164591646948,
+        -0.23698316279126885,
+        -0.09709532066609539
+      ]
+    }
+  },
+  "families": {
+    "line_ends": {
+      "baseline": {
+        "median_epe_rms_nm": 10.909677915225771,
+        "mean_pw_pass_fraction": 0.0
+      },
+      "opc": {
+        "median_epe_rms_nm": 3.0033883062477624,
+        "mean_pw_pass_fraction": 0.3758741258741259
+      },
+      "ilt_nom": {
+        "median_epe_rms_nm": 4.030986280210501,
+        "mean_pw_pass_fraction": 0.256993006993007
+      },
+      "ilt_eq": {
+        "median_epe_rms_nm": 6.321131537457005,
+        "mean_pw_pass_fraction": 0.005244755244755245
+      },
+      "ilt_pw": {
+        "median_epe_rms_nm": 4.451777232552432,
+        "mean_pw_pass_fraction": 0.2674825174825175
+      }
+    },
+    "elbows": {
+      "baseline": {
+        "median_epe_rms_nm": 8.317521538623884,
+        "mean_pw_pass_fraction": 0.6608391608391608
+      },
+      "opc": {
+        "median_epe_rms_nm": 1.9874419427283485,
+        "mean_pw_pass_fraction": 0.7325174825174825
+      },
+      "ilt_nom": {
+        "median_epe_rms_nm": 1.758403379701904,
+        "mean_pw_pass_fraction": 0.7307692307692308
+      },
+      "ilt_eq": {
+        "median_epe_rms_nm": 4.520179555213241,
+        "mean_pw_pass_fraction": 0.7220279720279721
+      },
+      "ilt_pw": {
+        "median_epe_rms_nm": 2.0970851421365015,
+        "mean_pw_pass_fraction": 0.7832167832167832
+      }
+    },
+    "contacts": {
+      "baseline": {
+        "median_epe_rms_nm": 47.836238471261666,
+        "mean_pw_pass_fraction": 0.0
+      },
+      "opc": {
+        "median_epe_rms_nm": 4.825247534020729,
+        "mean_pw_pass_fraction": 0.5629370629370629
+      },
+      "ilt_nom": {
+        "median_epe_rms_nm": 3.6222065205159373,
+        "mean_pw_pass_fraction": 0.541958041958042
+      },
+      "ilt_eq": {
+        "median_epe_rms_nm": 7.016686981669646,
+        "mean_pw_pass_fraction": 0.2674825174825175
+      },
+      "ilt_pw": {
+        "median_epe_rms_nm": 4.728256581369829,
+        "mean_pw_pass_fraction": 0.5681818181818181
+      }
+    },
+    "tees": {
+      "baseline": {
+        "median_epe_rms_nm": 12.856896630016983,
+        "mean_pw_pass_fraction": 0.28496503496503495
+      },
+      "opc": {
+        "median_epe_rms_nm": 2.447885132457439,
+        "mean_pw_pass_fraction": 0.6258741258741258
+      },
+      "ilt_nom": {
+        "median_epe_rms_nm": 2.037419772892176,
+        "mean_pw_pass_fraction": 0.5909090909090909
+      },
+      "ilt_eq": {
+        "median_epe_rms_nm": 5.889289481610255,
+        "mean_pw_pass_fraction": 0.4755244755244755
+      },
+      "ilt_pw": {
+        "median_epe_rms_nm": 2.964417235015187,
+        "mean_pw_pass_fraction": 0.534965034965035
+      }
+    },
+    "random_clip": {
+      "baseline": {
+        "median_epe_rms_nm": 15.01148714838315,
+        "mean_pw_pass_fraction": 0.012237762237762238
+      },
+      "opc": {
+        "median_epe_rms_nm": 3.405078728265332,
+        "mean_pw_pass_fraction": 0.6573426573426573
+      },
+      "ilt_nom": {
+        "median_epe_rms_nm": 2.64758363528421,
+        "mean_pw_pass_fraction": 0.5944055944055945
+      },
+      "ilt_eq": {
+        "median_epe_rms_nm": 7.707818305572813,
+        "mean_pw_pass_fraction": 0.2517482517482518
+      },
+      "ilt_pw": {
+        "median_epe_rms_nm": 2.896598043223978,
+        "mean_pw_pass_fraction": 0.6555944055944055
+      }
+    }
+  },
+  "n_patterns": 20,
+  "metadata": {
+    "timestamp_utc": "2026-12-05T16:13:21+00:00",
+    "git_commit": "unversioned",
+    "seed": null,
+    "config": {
+      "grid": {
+        "nx": 256,
+        "ny": 256,
+        "pixel": 5e-09
+      },
+      "optics": {
+        "wavelength": 1.93e-07,
+        "NA": 0.85
+      },
+      "source": {
+        "kind": "disk",
+        "sigma": 0.5,
+        "step": 0.1
+      },
+      "imaging": {
+        "kernel_tol": 0.03
+      },
+      "resist": {
+        "threshold": 0.5,
+        "dose": "anchor"
+      },
+      "anchor": {
+        "pattern": {
+          "type": "anchor_trenches"
+        }
+      },
+      "pattern": {
+        "type": "anchor_trenches"
+      }
+    },
+    "versions": {
+      "python": "3.12.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "optics-diffraction": "1.0.0",
+      "scikit-image": "0.26.0",
+      "torch": "2.15.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 8
+    }
+  }
+}

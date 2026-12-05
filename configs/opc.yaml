@@ -1,0 +1,14 @@
+# Edge-based OPC only (fast): an elbow from the held-out family.
+name: opc_elbow
+grid: {nx: 256, ny: 256, pixel: 5e-9}
+optics: {wavelength: 193e-9, NA: 0.85}
+source: {kind: disk, sigma: 0.5, step: 0.1}
+imaging: {kernel_tol: 3e-2}
+resist: {threshold: 0.5, dose: anchor}
+anchor: {pattern: {type: anchor_trenches}}
+pattern: {type: family, family: elbows, seed: 0}
+methods: [baseline, opc]
+mrc: {min_width: 40e-9, min_space: 40e-9}
+opc: {fragment_length: 40e-9, iterations: 25, damping: 0.7, max_bias: 40e-9}
+evaluation: {factor: 3, focus_nm: [-150, 150, 13], dose: [0.9, 1.1, 11], cd_tol: 0.10}
+output: {dir: results/opc_elbow}

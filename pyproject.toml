@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litho-sim"
+version = "1.0.0"
+description = "Computational lithography: Abbe/Hopkins partially coherent imaging, resist and contour metrology, process windows, edge-based OPC and adjoint ILT"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CommonCapital" }]
+requires-python = ">=3.11"
+keywords = ["lithography", "opc", "ilt", "inverse-lithography", "optical-proximity-correction",
+            "partial-coherence", "hopkins", "abbe", "semiconductor", "computational-physics"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# Project 1 supplies the sampling grid, Zernike polynomials and the
+# angular-spectrum propagator used to cross-check defocus.
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "h5py>=3.9",
+    "pyyaml>=6",
+    "pandas>=2",
+    "optics-diffraction @ git+https://github.com/CommonCapital/Optical-Diffraction-Simulator.git@e46c568c4817f303c181110cde76656f86e401f6",
+]
+
+[project.urls]
+Homepage = "https://github.com/CommonCapital/Computational-Lithography-Simulator"
+Repository = "https://github.com/CommonCapital/Computational-Lithography-Simulator.git"
+Issues = "https://github.com/CommonCapital/Computational-Lithography-Simulator/issues"
+Changelog = "https://github.com/CommonCapital/Computational-Lithography-Simulator/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/CommonCapital/Computational-Lithography-Simulator#readme"
+
+[project.optional-dependencies]
+torch = ["torch>=2.2"]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=8", "ruff>=0.6", "jupyter", "nbconvert", "ipykernel", "streamlit>=1.40",
+       "pytest-playwright>=0.5", "torch>=2.2"]
+
+[project.scripts]
+lithography = "lithography.cli:main"
+
+[tool.setuptools]
+packages = ["lithography"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "e2e: browser end-to-end tests of the Streamlit front end (need Playwright + a browser)",
+    "slow: optimisation runs (still well under a minute each)",
+]
+addopts = "-m 'not e2e'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E731", "E741"]  # lambdas as small references; physics names like I, l
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B"]
+"experiments/*" = ["E402"]
+"app/*" = ["E501"]  # LaTeX in the Theory tab
