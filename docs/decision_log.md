@@ -53,7 +53,7 @@ memory.
 ## D6. Filter-and-project ILT parametrisation
 
 **Decision.** Optimise $\theta$ and map it to the mask by
-$m=\mathrm{sigmoid}(\kappa(G_r*\theta-\frac12))$ with $r=16$ nm, annealing κ from 4 to 32.
+$m=\mathrm{sigmoid}(\kappa(G_r\ast \theta-\frac12))$ with $r=16$ nm, annealing κ from 4 to 32.
 **Why.** Pixel ILT ($m=\theta$) produced features 30–35 nm wide that the binarisation and
 MRC clean-up destroyed, so post-processed EPE was poor. The ablation confirms it: without the
 blur, EPE rises from 3.4 nm to 7.1 nm. The blur sets a minimum feature size by construction,

@@ -25,13 +25,15 @@ did not beat OPC:
 **Optics.** Thin binary mask $M$, circular pupil of radius NA/λ with defocus and Zernike
 phase, incoherent source points $\mathbf s$ with weights $w_s$:
 
-$$I=\frac{1}{I_\text{clear}}\sum_s w_s\left|\mathcal F^{-1}[P(\mathbf f+\mathbf s)S(\mathbf f)\hat M]\right|^2 .$$
+```math
+I=\frac{1}{I_\text{clear}}\sum_s w_s\left|\mathcal F^{-1}[P(\mathbf f+\mathbf s)S(\mathbf f)\hat M]\right|^2 .
+```
 
 The pixel factor $S$ makes the discrete spectrum equal to the continuous one for pixel-aligned
 layouts. The Hopkins form factors $Q_{s,\mathbf f}=\sqrt{w_s}P(\mathbf f+\mathbf s)$ by SVD
 into SOCS kernels; truncation discards ≤ 1 % of the TCC trace.
 
-**Resist.** $V=D\,G_{L_d}*I-E_\text{th}$, printed where $V\ge0$; smooth version
+**Resist.** $V=D\,G_{L_d}\ast I-E_\text{th}$, printed where $V\ge0$; smooth version
 $C_\beta=\mathrm{sigmoid}(\beta V)$. The nominal dose is anchored by dose-to-size
 (decision D3).
 
@@ -55,7 +57,7 @@ limits found by root finding. PV band: mean edge spread over |z| ≤ 75 nm and �
 * reject a step that increases the loss and halve the damping.
 
 **ILT.**
-* Parametrisation $m=\mathrm{sigmoid}(\kappa(G_{16\,\text{nm}}*\theta-\frac12))$.
+* Parametrisation $m=\mathrm{sigmoid}(\kappa(G_{16\,\text{nm}}\ast \theta-\frac12))$.
 * Loss = weighted mean squared error of $C_\beta$ over five focus/dose corners
   + 0.002·TV + 0.05·mean m(1−m).
 * Hand-written adjoint gradient, Adam (lr 0.05) for 150 iterations, with β from 20 to 80 and
